@@ -75,30 +75,35 @@ window.FABRIK = {
       steg: ["Lös upp tidningarna till massa", "Sila bort plast, häftklamrar och skräp",
              "Avsvärta massan så att tryckfärgen lossnar", "Skicka avsvärtningsslammet till energiåtervinning",
              "Rulla det rena papperet"],
+      efter: [[], [0], [1], [2], [2]],
       forklaring: "Tryckfärgen som tvättas ur massan hamnar i ett slam. Slammet bränns oftast för att ge energi i stället för att läggas på deponi." },
 
     { niva: 2, fraga: "Sockerbruket tar hand om resten", amne: "Socker",
       steg: ["Tvätta sockerbetorna", "Pressa ut sockerlagen",
              "Koka sockerkristallerna", "Torka betmassan som blir kvar",
              "Sälj betmassan som djurfoder"],
+      efter: [[], [0], [1], [1], [3]],
       forklaring: "Betmassan är det som blir kvar av betan när sockret är utpressat. Den är fiberrik och används som foder till kor och får." },
 
     { niva: 2, fraga: "Biogasanläggningen sluter kretsloppet", amne: "Biogas",
       steg: ["Samla in matavfallet", "Röta avfallet utan syre i rötkammaren",
              "Ta vara på metangasen", "Kör rötresten tillbaka till åkern som biogödsel",
              "Tanka bussen med biogas"],
+      efter: [[], [0], [1], [1], [2]],
       forklaring: "Rötresten innehåller växtnäring som växterna behöver. Näringen går tillbaka till åkern i stället för att bli avfall." },
 
     { niva: 2, fraga: "Glasbruket återvinner sitt eget skrot", amne: "Glas",
       steg: ["Smält glaskrosset i ugnen", "Forma glaset till flaskor",
              "Kyl flaskorna långsamt så att de inte spricker", "Krossa de flaskor som blev fel och smält om dem",
              "Packa och skicka flaskorna"],
+      efter: [[], [0], [1], [2], [2]],
       forklaring: "Felflaskor behöver inte bli avfall. De krossas och går tillbaka in i ugnen som råvara igen." },
 
     { niva: 2, fraga: "Sågverket tar hand om spånet", amne: "Trä",
       steg: ["Såga timret till brädor", "Torka virket i torken",
              "Pressa spånet till pellets", "Elda pellets i värmeverket",
              "Värm husen i byn"],
+      efter: [[], [0], [0], [2], [3]],
       forklaring: "Spån och bark blir bränsle i stället för avfall. Energin i träet kommer från solen och bands in i träet när trädet växte." }
   ]
 };

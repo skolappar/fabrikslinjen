@@ -14,7 +14,7 @@
 
   const S = {
     niva: 0, idx: 0, stjarnor: 0, fel: 0, ljud: true,
-    uppgifter: [], steg: 0, kort: [], last: false, nastaNiva: 0
+    uppgifter: [], steg: 0, kort: [], lagda: [], last: false, nastaNiva: 0
   };
 
   /* ---------------- röst ---------------- */
@@ -53,6 +53,14 @@
   /* ---------------- spel ---------------- */
   function uppgifterINiva(n) { return D.UPPGIFTER.filter((u) => u.niva === n); }
 
+  /* Which steps must be in the chain before step i. A task without "efter" is a straight line;
+     "efter" lets two side branches (the product and what is left over) come in either order. */
+  function kraver(u, i) { return u.efter ? u.efter[i] : (i > 0 ? [i - 1] : []); }
+  function kanLaggas(k) {
+    const u = S.uppgifter[S.idx];
+    return !k.placerad && kraver(u, k.ratt).every((j) => S.lagda.indexOf(j) >= 0);
+  }
+
   function startaNiva(n) {
     S.niva = n; S.idx = 0;
     S.uppgifter = uppgifterINiva(n);
@@ -75,7 +83,7 @@
 
   function visaUppgift() {
     const u = S.uppgifter[S.idx];
-    S.steg = 0; S.fel = 0; S.last = false;
+    S.steg = 0; S.fel = 0; S.last = false; S.lagda = [];
     el.fraga.textContent = u.fraga;
     el.amne.textContent = u.amne + " · " + u.steg.length + " steg";
     el.forklaring.hidden = true; el.forklaring.textContent = "";
@@ -96,7 +104,7 @@
       nr.className = "nr"; nr.textContent = i + 1;
       const tx = document.createElement("span");
       tx.className = "tx";
-      tx.textContent = i < S.steg ? text : "…";
+      tx.textContent = i < S.steg ? u.steg[S.lagda[i]] : "…";
       li.appendChild(nr); li.appendChild(tx);
       el.kedja.appendChild(li);
     });
@@ -131,8 +139,9 @@
     if (S.last) return;
     const k = S.kort[i];
     if (!k || k.placerad) return;
-    if (k.ratt === S.steg) {
+    if (kanLaggas(k)) {
       k.placerad = true;
+      S.lagda.push(k.ratt);
       S.steg++;
       knapp.classList.add("ratt");
       blip(660);
@@ -147,7 +156,7 @@
       if (S.fel === 1) säg(D.FEL1);
       else {
         säg(D.FEL2);
-        const rattKort = S.kort.findIndex((x) => x.ratt === S.steg && !x.placerad);
+        const rattKort = S.kort.findIndex(kanLaggas);
         const rattKnapp = el.hylla.children[rattKort];
         if (rattKnapp) rattKnapp.classList.add("puls");
       }
@@ -225,7 +234,7 @@
   window.__spel = {
     S, startaNiva, visaUppgift, nasta, klartSteg,
     valj: (i) => { const k = el.hylla.children[i]; if (k) valj(i, k); },
-    rattIndex: () => S.kort.findIndex((x) => x.ratt === S.steg && !x.placerad),
+    rattIndex: () => S.kort.findIndex(kanLaggas),
     kotten
   };
 })();
